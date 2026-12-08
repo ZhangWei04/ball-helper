@@ -1,5 +1,4 @@
 package com.ballbattle.assist
-import android.hardware.display.VirtualDisplay
 
 import android.content.Context
 import android.graphics.Color
@@ -25,7 +24,7 @@ class ScreenCaptureManager(context: Context) {
     private val appContext = context.applicationContext
 
     private var mediaProjection: MediaProjection? = null
-    private var virtualDisplay: VirtualDisplay? = null
+    private var virtualDisplay: android.hardware.display.VirtualDisplay? = null
     private var imageReader: ImageReader? = null
     private var captureThread: HandlerThread? = null
     private var captureHandler: Handler? = null
