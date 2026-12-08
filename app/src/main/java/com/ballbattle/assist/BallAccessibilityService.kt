@@ -154,7 +154,7 @@ class BallAccessibilityService : AccessibilityService() {
     private suspend fun dispatchGestureAndWait(gesture: GestureDescription) {
         val deferred = CompletableDeferred<Boolean>()
         mainHandler.post {
-            dispatchGesture(gesture, object : GestureDescription.GestureResultCallback() {
+            dispatchGesture(gesture, object : AccessibilityService.GestureResultCallback() {
                 override fun onCompleted(gestureDescription: GestureDescription?) {
                     deferred.complete(true)
                 }
