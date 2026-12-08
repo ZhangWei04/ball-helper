@@ -1,4 +1,5 @@
 package com.ballbattle.assist
+import kotlinx.coroutines.currentCoroutineContext
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -48,7 +49,7 @@ class TacticalEngine(
 
     private suspend fun lockTeammateLoop() {
         TacticalConfig.lockTeammate = true
-        while (isActive) {
+        while (currentCoroutineContext().isActive) {
             if (TacticalConfig.enabled && TacticalConfig.lockTeammate) {
                 val angle = screen.targetAngle.value
                 if (angle != null) service.joystickTo(angle)
@@ -82,7 +83,7 @@ class TacticalEngine(
         val base = screen.targetAngle.value ?: 0f
         val offset = Math.toRadians(30.0).toFloat()
         repeat(4) {
-            if (!isActive) return
+            if (!currentCoroutineContext().isActive) return
             service.joystickTo(base - offset)
             delay(60)
             service.pressSplit(1)

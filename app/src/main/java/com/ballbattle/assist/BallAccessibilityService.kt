@@ -1,4 +1,5 @@
 package com.ballbattle.assist
+import android.accessibilityservice.AccessibilityService.GestureResultCallback
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.GestureDescription
